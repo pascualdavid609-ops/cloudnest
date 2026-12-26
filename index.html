@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="CloudNest personal virtual-device dashboard prototype">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>CloudNest</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--panel2:#1a2b43;--line:#2b405a;--text:#edf5ff;--muted:#9aabc1;--blue:#83bdff;--green:#77dfaa;--amber:#ffd28a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0,#1c3555 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1000px;margin:auto;padding:20px 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:11px}.logo{height:43px;width:43px;border-radius:14px;background:#25496d;display:grid;place-items:center;color:#b8dcff;font-size:23px}h1{font-size:21px;margin:0}.sub,.muted{color:var(--muted);font-size:12px}.tag{font-size:11px;border:1px solid #385574;border-radius:99px;padding:5px 9px;color:#b7d9ff}
+h2{font-size:18px;margin:0 0 4px}.intro{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:linear-gradient(160deg,#172941,#111d2e);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 15px 35px #0003}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.status{font-size:11px;border-radius:99px;padding:6px 9px;background:#3a2e1c;color:var(--amber);border:1px solid #66502d}.status.active{background:#19382d;color:#a8f1c9;border-color:#2d654a}
+.preview{min-height:300px;border-radius:16px;border:1px solid #2e4561;background:linear-gradient(145deg,#091422,#172b43);display:grid;place-items:center;padding:18px}.phone{width:166px;height:260px;border:5px solid #52677f;border-radius:27px;background:#080e18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px;position:relative}.phone:before{content:"";position:absolute;top:6px;width:45px;height:5px;background:#42546a;border-radius:5px}.phone .cloud{font-size:37px}.phone b{font-size:14px;margin-top:8px}.phone small{color:#9aabc1;margin-top:5px}.phone em{font-size:10px;color:var(--blue);font-style:normal;margin-top:14px}
+.actions{display:flex;gap:9px;margin-top:13px}.btn{padding:11px 13px;border-radius:11px;font-weight:650;flex:1}.primary{background:#216747;color:#e1fff0}.secondary{background:#263e5b;color:#e4f1ff}.danger{background:#482831;color:#ffdee2}.btn:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.stat{background:#101c2c;border:1px solid var(--line);border-radius:13px;padding:11px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:17px;display:block;margin-top:3px}
+.side{display:flex;flex-direction:column;gap:14px}.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #2a3c52;padding:10px 0;font-size:12px}.row:last-child{border:0;padding-bottom:0}.row span{color:var(--muted)}.row b{text-align:right}
+.field{margin-top:12px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;margin-top:5px;padding:10px;border:1px solid #38516e;border-radius:10px;background:#0c1828;color:var(--text)}
+.notice{border:1px solid #69542f;background:#2a241a;color:#f5dfb5;padding:13px 14px;border-radius:13px;font-size:12px;margin-top:16px}.toast{min-height:18px;color:#a8f1c9;font-size:12px;margin-top:8px}
+footer{text-align:center;color:#778da8;font-size:11px;margin-top:20px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 30px}.preview{min-height:285px}header{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">☁</div><div><h1>CloudNest</h1><div class="sub">Personal virtual-device dashboard</div></div></div><span class="tag">VERSION 0.2 · PWA</span></header>
+<h2>Welcome back</h2><p class="intro">A mobile-first control panel for your future cloud Android device.</p>
+<div class="grid">
+<main class="panel">
+<div class="head"><div><h2>My Virtual Device</h2><div class="muted">Roblox test profile</div></div><span class="status" id="status">Host not connected</span></div>
+<div class="preview"><div class="phone"><div class="cloud">☁️</div><b id="phoneName">Cloud Android 01</b><small id="phoneMsg">No remote Android host connected</small><em id="phoneState">WAITING FOR HOST</em></div></div>
+<div class="actions"><button class="btn primary" id="start">▶ Start session</button><button class="btn danger" id="stop" disabled>■ Stop session</button></div>
+<div class="muted" id="explain" style="margin-top:9px">These controls are demo-only until a real server is configured.</div>
+<div class="stats"><div class="stat"><small>DEMO SESSION</small><b id="timer">00:00:00</b></div><div class="stat"><small>CONNECTION</small><b id="connStat">Offline</b></div></div>
+</main>
+<aside class="side">
+<section class="panel"><h2>Device information</h2><div class="row"><span>Device label</span><b id="label">Cloud Android 01</b></div><div class="row"><span>Host status</span><b>Not configured</b></div><div class="row"><span>Test profile</span><b>Roblox</b></div><div class="row"><span>Cloud runtime</span><b>Not active</b></div></section>
+<section class="panel"><h2>Dashboard settings</h2><div class="field"><label for="name">Device display name</label><input id="name" maxlength="32" value="Cloud Android 01"></div><div class="field"><label for="profile">Test profile</label><select id="profile"><option>Roblox</option><option>Other Android app</option></select></div><button class="btn secondary" id="save" style="width:100%;margin-top:12px">Save settings</button><div class="toast" id="toast" aria-live="polite"></div></section>
+<section class="panel"><h2>Development status</h2><div class="row"><span>Mobile dashboard</span><b>Ready</b></div><div class="row"><span>Offline app shell</span><b id="offline">Checking…</b></div><div class="row"><span>Android host</span><b>Next phase</b></div><div class="row"><span>Remote screen</span><b>Next phase</b></div></section>
+</aside></div>
+<div class="notice"><b>Important:</b> CloudNest 0.2 is an installable dashboard prototype. It does not run Android or Roblox in the cloud, and it does not collect passwords. A real remote Android host and secure connection must be added separately.</div>
+<footer>CloudNest · Personal prototype · No account required</footer>
+</div>
+<script>
+let active=false,elapsed=0,interval=null;
+const el=id=>document.getElementById(id);
+function draw(){el('status').textContent=active?'Demo session active':'Host not connected';el('status').classList.toggle('active',active);el('phoneMsg').textContent=active?'Local demo timer is running':'No remote Android host connected';el('phoneState').textContent=active?'DEMO ONLY':'WAITING FOR HOST';el('connStat').textContent=active?'Demo only':'Offline';el('start').disabled=active;el('stop').disabled=!active}
+function fmt(s){return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+el('start').onclick=()=>{if(active)return;active=true;draw();el('explain').textContent='Demo timer only — no cloud device is running.';interval=setInterval(()=>el('timer').textContent=fmt(++elapsed),1000)};
+el('stop').onclick=()=>{active=false;clearInterval(interval);draw();el('explain').textContent='Demo stopped. No remote Android host was connected.'};
+el('save').onclick=()=>{let n=el('name').value.trim()||'Cloud Android 01';el('name').value=n;el('phoneName').textContent=n;el('label').textContent=n;el('toast').textContent='Saved in this browser only.'};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>el('offline').textContent='Ready').catch(()=>el('offline').textContent='Unavailable');}else{el('offline').textContent='Not supported'}
+draw();
+</script>
+</body></html>
